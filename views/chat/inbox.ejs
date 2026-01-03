@@ -1,0 +1,75 @@
+<%- include('../partials/header') %>
+
+<div class="container py-4" style="min-height: 80vh;">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            
+            <h3 class="fw-bold mb-4">💬 Vos conversations</h3>
+
+            <div class="list-group shadow-sm">
+                
+                <% if (!conversations || conversations.length === 0) { %>
+                    <div class="text-center py-5 bg-white rounded border">
+                        <div class="display-1 mb-3">📭</div>
+                        <p class="text-muted">Vous n'avez aucune conversation pour le moment.</p>
+                        <a href="/search" class="btn btn-primary mt-2">Trouver des relations</a>
+                    </div>
+                <% } else { %>
+
+                    <% conversations.forEach(conv => { %>
+                        <% 
+                            const lastMsg = conv.lastMessage; 
+                            const isUnread = !lastMsg.read && lastMsg.sender._id.toString() !== currentUser._id.toString(); 
+                        %>
+                        
+                        <a href="/social/chat/<%= conv.user._id %>"
+                           class="list-group-item list-group-item-action p-3 d-flex align-items-center mb-1 rounded <%= isUnread ? 'border border-primary border-2 shadow-sm' : 'border' %>"
+                           <% if (isUnread) { %> style="background-color: #f0f8ff;" <% } %>>
+                        
+                            <div class="position-relative">
+                                <img src="<%= conv.user.photo || '/images/default-avatar.png' %>" 
+                                     class="rounded-circle me-3 border" 
+                                     style="width: 60px; height: 60px; object-fit: cover;">
+                                
+                                <% if(isUnread) { %>
+                                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-primary border border-light rounded-circle">
+                                        <span class="visually-hidden">Nouveaux messages</span>
+                                    </span>
+                                <% } %>
+                            </div>
+                            
+                            <div class="w-100 overflow-hidden">
+                                <div class="d-flex justify-content-between align-items-baseline">
+                                    <h5 class="mb-1 fw-bold text-dark">
+                                        <%= conv.user.role === 'company' ? conv.user.companyName : conv.user.firstname + ' ' + conv.user.lastname %>
+                                    </h5>
+                                    
+                                    <small class="<%= isUnread ? 'text-primary fw-bold' : 'text-muted' %>">
+                                        <%= new Date(lastMsg.createdAt).toLocaleDateString('fr-FR') %>
+                                    </small>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <p class="mb-1 text-truncate <%= isUnread ? 'fw-bold text-dark' : 'text-secondary' %>" style="max-width: 90%;">
+                                        <% if (lastMsg.sender._id.toString() === currentUser._id.toString()) { %>
+                                            <span class="fw-normal text-muted">Vous :</span>
+                                        <% } %>
+                                        <%= lastMsg.content %>
+                                    </p>
+                                    
+                                    <% if(isUnread) { %>
+                                        <span class="badge bg-primary rounded-pill ms-2">1</span>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </a>
+                    <% }) %>
+
+                <% } %>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

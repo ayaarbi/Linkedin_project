@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+
+<div class="row mt-4">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow border-0">
+            <div class="card-body p-4">
+                <h3 class="mb-4">📢 Publier une nouvelle offre</h3>
+                
+                <form action="/jobs/create" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Titre du poste</label>
+                        <input type="text" name="title" class="form-control" placeholder="ex: Développeur Fullstack JS" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Type de contrat</label>
+                            <select name="type" class="form-select">
+                                <option value="Stage">Stage</option>
+                                <option value="Alternance">Alternance</option>
+                                <option value="CDI">CDI</option>
+                                <option value="CDD">CDD</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Lieu</label>
+                            <input type="text" name="location" class="form-control" placeholder="ex: Paris / Télétravail" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description du poste</label>
+                        <textarea name="description" class="form-control" rows="6" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Publier l'offre</button>
+                    <a href="/jobs" class="btn btn-secondary">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

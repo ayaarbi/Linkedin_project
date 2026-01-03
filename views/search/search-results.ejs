@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<div class="container py-5">
+    <h3 class="mb-4">Résultats de recherche pour : <span class="text-primary">"<%= query %>"</span></h3>
+
+    <% if (users.length === 0) { %>
+        <div class="alert alert-warning text-center p-5">
+            <h4>Aucun résultat trouvé 😕</h4>
+            <p>Essayez avec un autre mot-clé ou vérifiez l'orthographe.</p>
+            <a href="/" class="btn btn-outline-dark mt-3">Retour à l'accueil</a>
+        </div>
+    <% } else { %>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <% users.forEach(user => { %>
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 user-card">
+                        <div class="card-body text-center">
+                            
+                            <img src="<%= user.photo || '/images/default-avatar.png' %>" 
+                                 class="rounded-circle mb-3 border" 
+                                 style="width: 100px; height: 100px; object-fit: cover;">
+                            
+                            <h5 class="card-title fw-bold">
+                                <% if (user.role === 'company') { %>
+                                    <%= user.companyName %> 🏢
+                                <% } else { %>
+                                    <%= user.firstname %> <%= user.lastname %>
+                                <% } %>
+                            </h5>
+
+                            <p class="text-muted small">
+                                <%= user.bio ? user.bio.substring(0, 60) + '...' : 'Aucune bio renseignée.' %>
+                            </p>
+
+                            <a href="/profile/<%= user._id %>" class="btn btn-outline-primary btn-sm w-100 mt-2">
+                                Voir le profil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+
+    <% } %>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,104 @@
+<%- include('../partials/header') %>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>💼 Offres de Stages & Emplois</h2>
+        
+        <% if (currentUser.role === 'company') { %>
+            <a href="/jobs/create" class="btn btn-primary shadow-sm">
+                + Publier une offre
+            </a>
+        <% } %>
+    </div>
+
+    <div class="row">
+        <% if (jobs.length === 0) { %>
+            <div class="col-12 text-center text-muted py-5">
+                <h4>Aucune offre pour le moment.</h4>
+            </div>
+        <% } %>
+
+        <% jobs.forEach(job => { %>
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0 job-card">
+                    <div class="card-body">
+                        
+                        <a href="/profile/<%= job.company._id %>" class="text-decoration-none text-dark">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="<%= job.company.photo %>" class="rounded-circle me-3" style="width: 50px; height: 50px; object-fit: cover;">
+                                <div>
+                                    <h5 class="card-title mb-0 fw-bold"><%= job.title %></h5>
+                                    <small class="text-primary fw-bold"><%= job.company.companyName %></small>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="mb-3">
+                            <span class="badge bg-light text-dark border"><%= job.type %></span>
+                            <span class="badge bg-light text-dark border">📍 <%= job.location %></span>
+                            <span class="badge bg-light text-dark border">📅 <%= new Date(job.createdAt).toLocaleDateString() %></span>
+                        </div>
+
+                        <p class="card-text text-muted">
+                            <%= job.description.substring(0, 100) %>...
+                        </p>
+
+                        <div class="d-flex justify-content-between mt-3">
+                            
+                            <a href="/profile/<%= job.company._id %>" class="btn btn-outline-primary btn-sm">
+                                🏢 Voir l'entreprise
+                            </a>
+                            <% if (currentUser.role === 'user' ) { %>
+                                <button onclick="applyToJob('<%= job._id %>', this)" class="btn btn-primary btn-sm">
+                                    🚀 Intéressé
+                                </button>
+                            <% } %>
+                            
+                            <% if (currentUser && currentUser.role === 'company' && job.company._id.toString() === currentUser._id.toString()) { %>
+                                <div class="d-flex justify-content-between align-items-center gap-2">
+                                    <span class="text-muted small">
+                                        <%= job.applicants.length %> candidat(s)
+                                    </span>
+                                
+                                    <a href="/jobs/<%= job._id %>/applicants" class="btn btn-sm btn-outline-dark">
+                                            👥 Voir
+                                    </a>
+                                </div>
+                            <% } %>
+                            
+                            <% if (currentUser.role === 'company' && job.company._id.toString() === currentUser._id.toString()) { %>
+                                <form action="/jobs/delete/<%= job._id %>" method="POST" class="d-inline">
+                                    <button type="submit" class="btn btn-danger btn-sm">🗑️</button>
+                                </form>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>
+
+<script>
+async function applyToJob(jobId, btnElement) {
+    if(!confirm("Envoyer votre CV à cette entreprise ?")) return;
+    
+    try {
+        const response = await fetch('/jobs/apply/' + jobId, { method: 'POST' });
+        const data = await response.json();
+        
+        if(data.success) {
+            btnElement.classList.remove('btn-primary');
+            btnElement.classList.add('btn-success');
+            btnElement.innerText = "✅ Postulé";
+            btnElement.disabled = true;
+        } else {
+            alert(data.message);
+        }
+    } catch (err) {
+        console.error(err);
+        alert("Une erreur est survenue");
+    }
+}
+</script>
+
+<%- include('../partials/footer') %>

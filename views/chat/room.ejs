@@ -1,0 +1,81 @@
+<%- include('../partials/header') %>
+
+<div class="container py-4">
+    <div class="card shadow-sm" style="max-height: 85vh;">
+        
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <a href="/profile/<%= otherUser._id %>" class="text-decoration-none text-dark d-flex align-items-center">
+                    <img src="<%= otherUser.photo || '/images/default-avatar.png' %>" class="rounded-circle me-2 border" width="40" height="40" style="object-fit: cover;">
+                    <div>
+                        <h5 class="mb-0 fw-bold"><%= otherUser.role === 'company' ? otherUser.companyName : otherUser.firstname + ' ' + otherUser.lastname %></h5>
+                        <small class="text-muted"><%= otherUser.role === 'company' ? 'Entreprise' : 'Candidat' %></small>
+                    </div>
+                </a>
+            </div>
+
+            <% const iFollowHim = currentUser.following.some(id => id.toString() === otherUser._id.toString()); %>
+            <% if (!iFollowHim) { %>
+                <form action="/social/follow/<%= otherUser._id %>" method="POST" class="m-0">
+                    <button class="btn btn-sm btn-outline-primary">S'abonner</button>
+                </form>
+            <% } else { %>
+                 <form action="/social/follow/<%= otherUser._id %>" method="POST" class="m-0">
+                    <button class="btn btn-sm btn-light text-muted border" title="Se désabonner">Abonné ✔</button>
+                </form>
+            <% } %>
+        </div>
+
+        <div class="card-body overflow-auto bg-light" id="chatBody" style="height: 500px; display: flex; flex-direction: column;">
+            
+            <% if (messages.length === 0) { %>
+                <div class="text-center text-muted mt-5">
+                    <div class="fs-1 mb-2">👋</div>
+                    <% if (canWrite) { %>
+                        <p>C'est le début de votre échange.</p>
+                    <% } else { %>
+                        <p class="text-danger"><%= reason %></p>
+                    <% } %>
+                </div>
+            <% } %>
+
+            <% messages.forEach(msg => { %>
+                <% const isMe = msg.sender.toString() === currentUser._id.toString(); %>
+                
+                <div class="d-flex mb-3 <%= isMe ? 'justify-content-end' : 'justify-content-start' %>">
+                    <div class="p-3 rounded-3 shadow-sm <%= isMe ? 'bg-primary text-white' : 'bg-white text-dark' %>" 
+                         style="max-width: 75%; overflow-wrap: break-word;">
+                        <p class="mb-1"><%= msg.content %></p>
+                        <small class="<%= isMe ? 'text-white-50' : 'text-muted' %>" style="font-size: 0.7rem;">
+                            <%= new Date(msg.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) %>
+                        </small>
+                    </div>
+                </div>
+            <% }) %>
+
+        </div>
+
+        <div class="card-footer bg-white p-3">
+            
+            <% if (canWrite) { %>
+                <form action="/social/chat/<%= otherUser._id %>" method="POST" class="d-flex gap-2">
+                    <input type="text" name="content" class="form-control rounded-pill bg-light border-0 px-3" placeholder="Écrivez votre message..." required autocomplete="off">
+                    <button type="submit" class="btn btn-primary rounded-circle" style="width: 40px; height: 40px; padding: 0;">➤</button>
+                </form>
+            <% } else { %>
+                <div class="alert alert-secondary mb-0 text-center d-flex align-items-center justify-content-center gap-2">
+                    <span>🔒 <%= reason %></span>
+                </div>
+            <% } %>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const chatBody = document.getElementById('chatBody');
+    if(chatBody) chatBody.scrollTop = chatBody.scrollHeight;
+</script>
+
+<%- include('../partials/footer') %>

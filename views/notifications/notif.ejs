@@ -1,0 +1,175 @@
+<%- include('../partials/header') %>
+
+<div class="container py-4" style="min-height: 80vh;">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold">🔔 Vos Notifications</h3>
+                <% if (typeof notifications !== 'undefined' && notifications.length > 0) { %>
+                    <span class="badge bg-primary rounded-pill"><%= notifications.length %></span>
+                <% } %>
+            </div>
+
+            <div class="list-group shadow-sm">
+                
+                <% if (!notifications || notifications.length === 0) { %>
+                    <div class="text-center py-5 bg-white rounded border">
+                        <div class="display-1 text-muted mb-3">🔕</div>
+                        <p class="text-muted fs-5">Aucune notification pour le moment.</p>
+                    </div>
+                <% } else { %>
+
+                    <% notifications.forEach(notif => { %>
+                        <div class="list-group-item list-group-item-action p-4 mb-2 border rounded <%= !notif.read ? 'bg-light border-start border-primary border-5' : '' %>">
+                            <div class="d-flex w-100 justify-content-between align-items-start">
+                                
+                                <div class="d-flex">
+                                    <% if(notif.sender) { %>
+                                        <a href="/profile/<%= notif.sender._id %>">
+                                            <img src="<%= notif.sender.photo || '/images/default-avatar.png' %>" 
+                                                 class="rounded-circle me-3 border shadow-sm" 
+                                                 style="width: 55px; height: 55px; object-fit: cover;">
+                                        </a>
+                                    <% } else { %>
+                                        <div class="rounded-circle me-3 bg-secondary d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 55px; height: 55px;">?</div>
+                                    <% } %>
+
+                                    <div>
+                                        <h5 class="mb-1 fw-bold text-dark">
+                                            <% if (notif.sender) { %>
+                                                <a href="/profile/<%= notif.sender._id %>" class="text-decoration-none text-dark">
+                                                    <%= notif.sender.role === 'company' ? notif.sender.companyName : notif.sender.firstname + ' ' + notif.sender.lastname %>
+                                                </a>
+                                            <% } else { %>
+                                                Utilisateur inconnu
+                                            <% } %>
+                                        </h5>
+                                        
+                                        <p class="mb-2 text-secondary"><%= notif.message %></p>
+                                        
+                                        <% if (notif.type === 'follow' && notif.sender) { %>
+                                            <div class="mb-2">
+                                                <% 
+                
+                                                    let iFollowHim = false;
+                                                    if (currentUser && currentUser.following) {
+                                                        iFollowHim = currentUser.following.some(id => id.toString() === notif.sender._id.toString());
+                                                    }
+                                            
+                                                    let notifCanChat = true;
+                                                    
+                                                    if (iFollowHim && currentUser.role === 'candidate' && notif.sender.role === 'company') {
+                                                        notifCanChat = false;
+                                                    }
+                                                %>
+                                        
+                                                <% if (iFollowHim) { %>
+                                                    <% if (notifCanChat) { %>
+                                                        <a href="/social/chat/<%= notif.sender._id %>" class="btn btn-sm btn-success shadow-sm">
+                                                            💬 Match ! Discuter maintenant
+                                                        </a>
+                                                    <% } else { %>
+                                                        <span class="badge bg-light text-secondary border p-2">
+                                                            ⏳ Match ! En attente de son message
+                                                        </span>
+                                                    <% } %>
+                                        
+                                                <% } else { %>
+                                                    
+                                                    <a href="/profile/<%= notif.sender._id %>" class="btn btn-sm btn-outline-primary shadow-sm">
+                                                        👤 Voir le profil pour suivre en retour
+                                                    </a>
+                                        
+                                                <% } %>
+                                            </div>
+                                        <% } %>
+                                        <% if(notif.relatedJob) { %>
+                                            <div class="mb-2">
+                                                <span class="badge bg-light text-dark border">
+                                                    💼 Offre : <a href="/jobs" class="text-decoration-none fw-bold"><%= notif.relatedJob.title %></a>
+                                                </span>
+                                            </div>
+                                        <% } %>
+
+                                        <% if (currentUser.role === 'company' && notif.type === 'application' && notif.sender) { %>
+                                            <div class="mt-3 d-flex gap-2">
+                                                <a href="/profile/pdf/<%= notif.sender._id %>" class="btn btn-sm btn-danger shadow-sm d-flex align-items-center">
+                                                    <span class="me-1">📄</span> Télécharger le CV
+                                                </a>
+
+                                                <button type="button" 
+                                                        class="btn btn-sm btn-outline-primary shadow-sm"
+                                                        data-bs-toggle="modal" 
+                                                        data-bs-target="#replyModal"
+                                                        data-recipient-id="<%= notif.sender._id %>"
+                                                        data-recipient-name="<%= notif.sender.firstname %> <%= notif.sender.lastname %>">
+                                                    ↩️ Répondre
+                                                </button>
+                                                
+                                                <a href="/profile/<%= notif.sender._id %>" class="btn btn-sm btn-light border shadow-sm">
+                                                    👀 Profil
+                                                </a>
+                                            </div>
+                                        <% } %>
+                                    </div>
+                                </div>
+
+                                <small class="text-muted text-nowrap ms-2" style="font-size: 0.8rem;">
+                                    <%= new Date(notif.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) %>
+                                    à <%= new Date(notif.createdAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute:'2-digit' }) %>
+                                </small>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } %>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="replyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <form action="/profile/notifications/reply" method="POST">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">✉️ Répondre à <span id="modalRecipientName" class="fw-bold">...</span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-light">
+                    <input type="hidden" name="recipientId" id="modalRecipientId">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Votre message</label>
+                        <textarea name="message" class="form-control" rows="5" required 
+                            placeholder="Bonjour, nous avons bien reçu votre candidature et nous souhaiterions organiser un entretien..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer bg-white">
+                    <button type="button" class="btn btn-link text-secondary text-decoration-none" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-primary px-4">Envoyer la réponse</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const replyModal = document.getElementById('replyModal');
+    if (replyModal) {
+        replyModal.addEventListener('show.bs.modal', event => {
+            const button = event.relatedTarget;
+            const recipientId = button.getAttribute('data-recipient-id');
+            const recipientName = button.getAttribute('data-recipient-name');
+            
+            const modalTitle = replyModal.querySelector('#modalRecipientName');
+            const modalInputId = replyModal.querySelector('#modalRecipientId');
+            
+            modalTitle.textContent = recipientName;
+            modalInputId.value = recipientId;
+        });
+    }
+</script>
+
+<%- include('../partials/footer') %>

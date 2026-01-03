@@ -1,0 +1,230 @@
+<%- include('partials/header') %>
+
+<div class="container py-4">
+    <div class="row">
+        
+        <div class="col-md-3 d-none d-md-block">
+            <div class="card shadow-sm text-center mb-3 sticky-top" style="top: 80px; z-index: 1;">
+                <div class="card-body">
+                    <a href="/profile" class="text-decoration-none">
+                        <img src="<%= currentUser.photo %>" class="rounded-circle mb-3 border border-3 border-white shadow-sm" 
+                             style="width: 90px; height: 90px; object-fit: cover; margin-top: -10px;">
+                    </a>
+                    
+                    <h5 class="card-title fw-bold">
+                        <a href="/profile" class="text-dark text-decoration-none">
+                            <%= currentUser.firstname %> <%= currentUser.lastname %>
+                        </a>
+                    </h5>
+                    <p class="card-text small text-muted px-2">
+                        <%= currentUser.bio ? currentUser.bio.substring(0, 60) + (currentUser.bio.length > 60 ? '...' : '') : 'Bienvenue sur votre réseau pro !' %>
+                    </p>
+                    <hr>
+                    <div class="d-grid">
+                        <a href="/profile" class="btn btn-outline-primary btn-sm rounded-pill">Voir mon profil</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <form action="/posts/create" method="POST" enctype="multipart/form-data">
+                        <div class="d-flex mb-3">
+                            <img src="<%= currentUser.photo %>" class="rounded-circle me-2" style="width: 48px; height: 48px; object-fit: cover;">
+                            <textarea name="content" class="form-control rounded-pill bg-light border-0 px-3 py-2" 
+                                      placeholder="De quoi souhaitez-vous discuter ?" rows="1" required 
+                                      style="resize: none; box-shadow: none;"></textarea>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                            <div>
+                                <label class="btn btn-light btn-sm text-primary fw-bold hover-shadow">
+                                    📷 Média
+                                    <input type="file" name="image" class="d-none" accept="image/*" onchange="previewFile()">
+                                </label>
+                                <span id="file-name" class="small text-muted ms-2 fst-italic"></span>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm rounded-pill px-4 fw-bold">Publier</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <% if(posts.length === 0) { %>
+                <div class="alert alert-info text-center shadow-sm">
+                    <h4>👋 Bienvenue !</h4>
+                    <p>Le fil d'actualité est vide. Soyez le premier à publier quelque chose !</p>
+                </div>
+            <% } %>
+
+            <% posts.forEach(post => { %>
+                <div class="card shadow-sm mb-4 post-card">
+                    <div class="card-body pb-2">
+                        
+                        <div class="d-flex justify-content-between mb-3">
+                            <div class="d-flex align-items-center">
+                                <a href="/profile/<%= post.author._id %>">
+                                    <img src="<%= post.author.photo %>" class="rounded-circle me-2 border" style="width: 48px; height: 48px; object-fit: cover;">
+                                </a>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">
+                                        <a href="/profile/<%= post.author._id %>" class="text-dark text-decoration-none">
+                                            <%= post.author.firstname %> <%= post.author.lastname %>
+                                        </a>
+                                    </h6>
+                                    <small class="text-muted" style="font-size: 0.8rem;">
+                                        <%= new Date(post.createdAt).toLocaleDateString() %> à <%= new Date(post.createdAt).toLocaleTimeString().slice(0,5) %>
+                                    </small>
+                                </div>
+                            </div>
+                            
+                            <% if(currentUser._id.toString() === post.author._id.toString()) { %>
+                                <div class="dropdown">
+                                    <button class="btn btn-link text-muted text-decoration-none" data-bs-toggle="dropdown">
+                                        <i class="fs-5">•••</i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow">
+                                        <li>
+                                            <a class="dropdown-item text-danger" href="/posts/delete/<%= post._id %>" onclick="return confirm('Supprimer ce post ?')">
+                                                🗑️ Supprimer le post
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            <% } %>
+                        </div>
+
+                        <p class="card-text mb-3 text-break"><%= post.content %></p>
+                        
+                        <% if(post.image) { %>
+                            <div class="mb-3 rounded overflow-hidden border">
+                                <img src="<%= post.image %>" class="img-fluid w-100" style="max-height: 500px; object-fit: cover;">
+                            </div>
+                        <% } %>
+
+                        <div class="d-flex justify-content-between text-muted small mb-2">
+                            <span><span class="like-count-display-<%= post._id %>"><%= post.likes.length %></span> J'aime</span>
+                            <span><%= post.comments.length %> commentaires</span>
+                        </div>
+
+                        <hr class="my-2">
+
+                        <div class="d-flex justify-content-around mb-3">
+                            <button onclick="likePost(this, '<%= post._id %>')" 
+                                    class="btn btn-light flex-grow-1 text-<%= post.likes.includes(currentUser._id) ? 'primary' : 'muted' %> fw-bold">
+                                👍 J'aime
+                            </button>
+                            
+                            <button class="btn btn-light flex-grow-1 text-muted fw-bold ms-2" 
+                                    onclick="document.getElementById('comment-input-<%= post._id %>').focus()">
+                                💬 Commenter
+                            </button>
+                        </div>
+
+                        <div class="bg-light p-3 rounded-3">
+                            
+                            <% if(post.comments.length > 0) { %>
+                                <div class="mb-3 custom-scrollbar" style="max-height: 250px; overflow-y: auto;">
+                                    <% post.comments.forEach(comment => { %>
+                                        <div class="d-flex mb-2 align-items-start animate-fade">
+                                            <a href="/profile/<%= comment.author._id %>">
+                                                <img src="<%= comment.author.photo %>" class="rounded-circle me-2 mt-1" style="width: 32px; height: 32px; object-fit: cover;">
+                                            </a>
+                                            
+                                            <div class="bg-white p-2 px-3 rounded-3 shadow-sm w-100">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <a href="/profile/<%= comment.author._id %>" class="text-decoration-none text-dark">
+                                                        <strong class="small"><%= comment.author.firstname %> <%= comment.author.lastname %></strong>
+                                                    </a>
+                                                    <small class="text-muted" style="font-size: 0.7rem"><%= new Date(comment.date).toLocaleDateString() %></small>
+                                                </div>
+                                                <p class="mb-0 small text-secondary text-break"><%= comment.text %></p>
+                                            </div>
+                                        </div>
+                                    <% }) %>
+                                </div>
+                            <% } %>
+
+                            <form action="/posts/comment/<%= post._id %>" method="POST" class="d-flex align-items-center">
+                                <img src="<%= currentUser.photo %>" class="rounded-circle me-2" style="width: 35px; height: 35px; object-fit: cover;">
+                                <input type="text" name="text" id="comment-input-<%= post._id %>" 
+                                       class="form-control form-control-sm rounded-pill border-secondary" 
+                                       placeholder="Ajouter un commentaire..." required autocomplete="off">
+                                <button type="submit" class="btn btn-primary btn-sm rounded-circle ms-2 shadow-sm" style="width: 35px; height: 35px;">➤</button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            <% }) %>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function previewFile() {
+        const input = document.querySelector('input[type=file]');
+        const fileName = document.getElementById('file-name');
+        if(input.files.length > 0) {
+            fileName.innerText = input.files[0].name;
+            fileName.classList.add('text-primary');
+        }
+    }
+
+    async function likePost(btn, postId) {
+        btn.style.transform = "scale(1.1)";
+        setTimeout(() => btn.style.transform = "scale(1)", 200);
+
+        try {
+            const response = await fetch(`/posts/like/${postId}`, { method: 'POST' });
+            const data = await response.json();
+            const counterDisplay = document.querySelector(`.like-count-display-${postId}`);
+            if(counterDisplay) counterDisplay.innerText = data.likesCount;
+            
+            if(data.liked) {
+                btn.classList.remove('text-muted');
+                btn.classList.add('text-primary');
+            } else {
+                btn.classList.remove('text-primary');
+                btn.classList.add('text-muted');
+            }
+        } catch (error) {
+            console.error('Erreur like:', error);
+            alert("Impossible de liker pour le moment.");
+        }
+    }
+</script>
+
+<style>
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: #f1f1f1; 
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #ccc; 
+        border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #bbb; 
+    }
+    
+    .hover-shadow:hover {
+        background-color: #f0f2f5;
+        cursor: pointer;
+    }
+    
+    .animate-fade {
+        animation: fadeIn 0.5s;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+
+<%- include('partials/footer') %>

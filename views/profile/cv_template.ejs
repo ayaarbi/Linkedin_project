@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Helvetica', sans-serif; color: #333; line-height: 1.6; padding: 40px; }
+        .header { text-align: center; border-bottom: 2px solid #0077b5; padding-bottom: 20px; margin-bottom: 30px; }
+        .name { font-size: 28px; font-weight: bold; color: #0077b5; margin: 0; }
+        .bio { font-style: italic; color: #666; margin-top: 10px; }
+        
+        .section-title { 
+            font-size: 18px; font-weight: bold; color: #0077b5; 
+            border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px; margin-bottom: 15px; 
+        }
+        
+        .exp-item { margin-bottom: 20px; }
+        .exp-role { font-weight: bold; font-size: 16px; }
+        .exp-company { color: #555; }
+        .exp-date { font-size: 12px; color: #888; margin-bottom: 5px; }
+        
+        .skills-grid { display: table; width: 100%; }
+        .skill-tag { 
+            display: inline-block; background: #eee; padding: 5px 10px; 
+            border-radius: 4px; margin: 0 5px 5px 0; font-size: 14px; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1 class="name"><%= user.firstname %> <%= user.lastname %></h1>
+        <p><%= user.email %></p>
+        <% if(user.bio) { %>
+            <p class="bio">"<%= user.bio %>"</p>
+        <% } %>
+    </div>
+
+    <% if(user.skills && user.skills.length > 0) { %>
+        <div class="section">
+            <div class="section-title">Compétences Techniques</div>
+            <div class="skills-grid">
+                <% user.skills.forEach(skill => { %>
+                    <span class="skill-tag">
+                        <strong><%= skill.technology %></strong> 
+                        <small>(<%= skill.level %>)</small>
+                    </span>
+                <% }) %>
+            </div>
+        </div>
+    <% } %>
+
+    <% if(user.experiences && user.experiences.length > 0) { %>
+        <div class="section">
+            <div class="section-title">Expériences Professionnelles</div>
+            <% user.experiences.forEach(exp => { %>
+                <div class="exp-item">
+                    <div class="exp-role"><%= exp.role %></div>
+                    <div class="exp-company"><%= exp.company %></div>
+                    <div class="exp-date">
+                        <%= new Date(exp.startDate).toLocaleDateString('fr-FR') %> - 
+                        <%= exp.endDate ? new Date(exp.endDate).toLocaleDateString('fr-FR') : 'Présent' %>
+                    </div>
+                    <% if(exp.description) { %>
+                        <div class="exp-desc"><%= exp.description %></div>
+                    <% } %>
+                </div>
+            <% }) %>
+        </div>
+    <% } %>
+
+</body>
+</html>
