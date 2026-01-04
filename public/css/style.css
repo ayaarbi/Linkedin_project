@@ -1,0 +1,44 @@
+/* Fond gris typique des réseaux sociaux */
+body {
+    background-color: #f3f2ef;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Style des cartes (Posts, Profils) */
+.card {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+/* Images de profil rondes */
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    object-fit: cover; /* Empêche l'image d'être écrasée */
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Petite image de profil (Navbar / Posts) */
+.user-avatar-small {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+/* Boutons arrondis comme sur LinkedIn */
+.btn-rounded {
+    border-radius: 24px;
+    font-weight: 600;
+}
+
+/* Liens de la navbar */
+.navbar-brand {
+    font-weight: bold;
+    color: #0a66c2 !important; /* Bleu LinkedIn */
+}

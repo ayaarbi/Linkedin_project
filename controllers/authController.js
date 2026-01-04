@@ -13,13 +13,26 @@ exports.getRegister = (req, res) => {
 
 //Traiter l'inscription
 exports.register = async (req, res) => { 
+    //On vérifie les erreurs AVANT de lancer la logique ---
+    const errors = validationResult(req);
+    
+    if (!errors.isEmpty()) {
+        // Si validation échoue (ex: mot de passe trop court), on réaffiche le form
+        return res.render('auth/register', {
+            pageTitle: 'Inscription',
+            errors: errors.array(), // On envoie la liste des erreurs à la vue
+            oldInput: req.body      // On renvoie ce que l'user a écrit pour ne pas qu'il recommence tout
+        });
+    }
+
     const { firstname, lastname, companyName, email, password, role } = req.body;
     try {
         const existingUser = await User.findOne({ email: email });
         if (existingUser) {
             return res.render('auth/register', {
                 pageTitle: 'Inscription',
-                errors: [{ msg: 'Cet email est déjà utilisé.' }]
+                errors: [{ msg: 'Cet email est déjà utilisé.' }],
+                oldInput: req.body // J'ai ajouté oldInput ici aussi pour l'UX
             });
         }
 
