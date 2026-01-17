@@ -27,6 +27,7 @@ Linkedin_project/
    ```bash
    git clone https://github.com/ayaarbi/Linkedin_project.git
    cd Linkedin_project
+   ```
 2. **Install dependencies:**
    ```bash
    npm install
