@@ -2,7 +2,7 @@ const Job = require('../models/Job');
 const User = require('../models/User');
 const Notification = require('../models/Notification');
 
-//Lister touts les offres pour tout
+//List offers 
 exports.getAllJobs = async (req, res) => {
     try {
         const jobs = await Job.find().populate('company') .sort({ createdAt: -1 });
@@ -16,12 +16,11 @@ exports.getAllJobs = async (req, res) => {
     }
 };
 
-//Affichage de formulaire de creation d'uun offre pour entreprise seulement
+//only for company: show create job form
 exports.getCreateJob = (req, res) => {
     res.render('jobs/create', { pageTitle: 'Publier une offre' });
 };
 
-//Traitement de la creation (Entreprise seulement)
 exports.postCreateJob = async (req, res) => {
     try {
         const { title, location, type, description } = req.body;
@@ -57,7 +56,7 @@ exports.postCreateJob = async (req, res) => {
     }
 };
 
-//Supprimer une offre
+//delete offer
 exports.deleteJob = async (req, res) => {
     try {
         const jobId = req.params.id;
@@ -68,7 +67,7 @@ exports.deleteJob = async (req, res) => {
     }
 };
 
-//Postuler à une offre par le candidat
+//candidate only: apply to job
 exports.applyToJob = async (req, res) => {
     try {
         const jobId = req.params.id;
@@ -108,7 +107,7 @@ exports.applyToJob = async (req, res) => {
     }
 };
 
-//Voir les candidats par Entreprise
+//see applicants for a job (company only)
 exports.getJobApplicants = async (req, res) => {
     try {
         const job = await Job.findById(req.params.id).populate('applicants.user'); 

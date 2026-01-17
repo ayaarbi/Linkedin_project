@@ -29,9 +29,9 @@
                         
                         <% if (isOwner) { %>
                             <div>
-                                <a href="/profile/edit" class="btn btn-primary shadow-sm">✏️ Modifier</a>
+                                <a href="/profile/edit" class="btn btn-primary shadow-sm">✏️ Change</a>
                                 <% if (profileUser.role !=='company' ) { %>
-                                    <a href="/profile/pdf" class="btn btn-outline-danger shadow-sm">📄 CV PDF</a>
+                                    <a href="/profile/pdf" class="btn btn-outline-danger shadow-sm">📄 PDF CV</a>
                                     <% } %>
                             </div>
                             <% } %>
@@ -41,18 +41,18 @@
                         
                                         <form action="/social/follow/<%= profileUser._id %>" method="POST" class="d-inline">
                                             <button class="btn shadow-sm <%= isFollowing ? 'btn-outline-secondary' : 'btn-primary' %>">
-                                                <%= isFollowing ? 'Se désabonner' : 'S\' abonner' %>
+                                                <%= isFollowing ? 'Unfollow' : 'Follow' %>
                                             </button>
                                         </form>
                         
-                                        <% // On vérifie si c'est un scénario Candidat -> Entreprise
+                                        <%
                                             const isCandidateVsCompany = (currentUser.role === 'candidate' && profileUser.role === 'company');
                                             %>
                         
                                             <% if (canChat) { %>
                         
                                                 <a href="/social/chat/<%= profileUser._id %>" class="btn btn-success shadow-sm">
-                                                    💬 Discuter
+                                                    💬 Message
                                                 </a>
                         
                                                 <% } else if (isCandidateVsCompany) { %>
@@ -60,16 +60,16 @@
                                                     <button class="btn btn-light border shadow-sm text-muted" disabled
                                                         style="cursor: not-allowed;">
                                                         <% if (!isFollowing) { %>
-                                                            🔒 Abonnez-vous d'abord
+                                                            🔒 Follow first
                                                             <% } else if (!hasReceivedMessage) { %>
-                                                                ⏳ En attente d'un message du recruteur
+                                                                ⏳ Waiting for response
                                                                 <% } %>
                                                     </button>
                         
                                                     <% } else { %>
                         
                                                         <a href="/social/chat/<%= profileUser._id %>" class="btn btn-success shadow-sm">
-                                                            💬 Discuter
+                                                            💬 Message
                                                         </a>
                         
                                                         <% } %>
@@ -103,7 +103,7 @@
                                         <div class="d-flex align-items-center">
                                             <span class="fs-5 me-3">📍</span>
                                             <div>
-                                                <small class="text-muted d-block">Siège Social</small>
+                                                <small class="text-muted d-block">Location</small>
                                                 <strong><%= profileUser.location %></strong>
                                             </div>
                                         </div>
@@ -115,8 +115,8 @@
                                         <div class="d-flex align-items-center">
                                             <span class="fs-5 me-3">👥</span>
                                             <div>
-                                                <small class="text-muted d-block">Taille</small>
-                                                <strong><%= profileUser.employeesCount %> employés</strong>
+                                                <small class="text-muted d-block">Size</small>
+                                                <strong><%= profileUser.employeesCount %> employees</strong>
                                             </div>
                                         </div>
                                     </li>
@@ -127,8 +127,8 @@
                                         <div class="d-flex align-items-center">
                                             <span class="fs-5 me-3">🌐</span>
                                             <div>
-                                                <small class="text-muted d-block">Site Web</small>
-                                                <a href="<%= profileUser.website %>" target="_blank" class="text-decoration-none fw-bold">Visiter le site</a>
+                                                <small class="text-muted d-block">Website</small>
+                                                <a href="<%= profileUser.website %>" target="_blank" class="text-decoration-none fw-bold">Visit the site</a>
                                             </div>
                                         </div>
                                     </li>
@@ -139,7 +139,7 @@
                                         <div class="d-flex align-items-center">
                                             <span class="fs-5 me-3">📅</span>
                                             <div>
-                                                <small class="text-muted d-block">Fondée en</small>
+                                                <small class="text-muted d-block">Founded in</small>
                                                 <strong><%= new Date(profileUser.creationDate).getFullYear() %></strong>
                                             </div>
                                         </div>
@@ -155,7 +155,7 @@
                 <% if(profileUser.skills && profileUser.skills.length > 0) { %>
                     <div class="card shadow-sm mb-3 border-0">
                         <div class="card-body p-0">
-                            <h5 class="fw-bold p-3 mb-0 text-primary border-bottom">Compétences</h5>
+                            <h5 class="fw-bold p-3 mb-0 text-primary border-bottom">Skills</h5>
                             
                             <ul class="list-group list-group-flush">
                                 <% profileUser.skills.forEach(skill => { %>
@@ -164,8 +164,8 @@
                                         <% 
                                             let badgeClass = 'bg-secondary';
                                             if(skill.level === 'Expert') badgeClass = 'bg-success';
-                                            if(skill.level === 'Intermédiaire') badgeClass = 'bg-primary';
-                                            if(skill.level === 'Débutant') badgeClass = 'bg-info text-dark';
+                                            if(skill.level === 'Intermediate') badgeClass = 'bg-primary';
+                                            if(skill.level === 'Beginner') badgeClass = 'bg-info text-dark';
                                         %>
                                         <span class="badge <%= badgeClass %> rounded-pill"><%= skill.level %></span>
                                     </li>
@@ -179,7 +179,7 @@
 
             <div class="card shadow-sm mb-3 border-0">
                 <div class="card-body text-center">
-                    <small class="text-muted">Inscrit depuis le <%= new Date(profileUser._id.getTimestamp()).toLocaleDateString() %></small>
+                    <small class="text-muted">Join in <%= new Date(profileUser._id.getTimestamp()).toLocaleDateString() %></small>
                 </div>
             </div>
         </div>
@@ -189,14 +189,14 @@
             <% if (profileUser.role !== 'company' && profileUser.experiences && profileUser.experiences.length > 0) { %>
                 <div class="card shadow-sm mb-4 border-0">
                     <div class="card-body">
-                        <h4 class="fw-bold mb-4 border-bottom pb-2">Expériences Professionnelles</h4>
+                        <h4 class="fw-bold mb-4 border-bottom pb-2">Professional Experiences</h4>
                         <% profileUser.experiences.forEach(exp => { %>
                             <div class="mb-4 ps-3 border-start border-4 border-primary">
                                 <h5 class="mb-1 fw-bold"><%= exp.role %></h5>
                                 <div class="text-primary mb-1"><%= exp.company %></div>
                                 <small class="text-muted d-block mb-2">
                                     📅 <%= new Date(exp.startDate).toLocaleDateString() %> - 
-                                    <%= exp.endDate ? new Date(exp.endDate).toLocaleDateString() : 'Aujourd\'hui' %>
+                                    <%= exp.endDate ? new Date(exp.endDate).toLocaleDateString() : 'Today' %>
                                 </small>
                                 <p class="text-dark"><%= exp.description %></p>
                             </div>
@@ -205,11 +205,11 @@
                 </div>
             <% } %>
 
-            <h4 class="mb-3">Publications récentes</h4>
+            <h4 class="mb-3">Recent Publications</h4>
             
             <% if (posts.length === 0) { %>
                 <div class="alert alert-light text-center shadow-sm">
-                    Aucune publication pour l'instant.
+                    No publications for now.
                 </div>
             <% } %>
 
@@ -238,8 +238,8 @@
                         <% } %>
                         
                         <div class="d-flex text-muted small border-top pt-2 mt-3">
-                            <span class="me-4"><i class="me-1">👍</i> <%= post.likes.length %> J'aime</span>
-                            <span><i class="me-1">💬</i> <%= post.comments.length %> Commentaires</span>
+                            <span class="me-4"><i class="me-1">👍</i> <%= post.likes.length %> Like</span>
+                            <span><i class="me-1">💬</i> <%= post.comments.length %> Comments</span>
                         </div>
                     </div>
                 </div>

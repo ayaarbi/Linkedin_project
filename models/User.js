@@ -1,15 +1,15 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
-//les compétences 
+//skills 
 const skillSchema = new mongoose.Schema({
     title: String,
     technology: String,
     description: String,
-    level: { type: String, enum: ['Débutant', 'Intermédiaire', 'Expert'] }
+    level: { type: String, enum: ['Beginner', 'Intermediate', 'Expert'] }
 });
 
-//les expériences
+//experiences
 const experienceSchema = new mongoose.Schema({
     role: String,
     company: String,
@@ -20,7 +20,7 @@ const experienceSchema = new mongoose.Schema({
 });
 
 const userSchema = new mongoose.Schema({
-    //Champs commun
+    //common fields
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     photo: { type: String, default: '/images/default-user.png' },
@@ -29,13 +29,13 @@ const userSchema = new mongoose.Schema({
     following: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
     followers: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
 
-    //Champs CANDIDAT
+    //CANDIDATE
     firstname: { type: String },
     lastname: { type: String },
     skills: [skillSchema],         
     experiences: [experienceSchema], 
 
-    //champs ENTREPRISE
+    //ENTREPRISE
     companyName: { type: String },   
     location: { type: String },      
     website: { type: String },     

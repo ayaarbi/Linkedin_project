@@ -19,6 +19,6 @@ const messageSchema = new mongoose.Schema({
         type: Boolean, 
         default: false 
     }
-}, { timestamps: true }); // Ajoute automatiquement createdAt et updatedAt
+}, { timestamps: true }); // Adding automatically createdAt and updatedAt
 
 module.exports = mongoose.model('Message', messageSchema);

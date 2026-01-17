@@ -2,7 +2,7 @@ const Post = require('../models/Post');
 const fs = require('fs');
 const path = require('path');
 
-//Afficher le Feed d'accueil
+//see all posts (feed)
 exports.getAllPosts = async (req, res) => {
     try {
         const posts = await Post.find().populate('author')
@@ -22,7 +22,7 @@ exports.getAllPosts = async (req, res) => {
     }
 };
 
-//create d'un Post
+//create post
 exports.createPost = async (req, res) => {
     try {
         const { content } = req.body;
@@ -46,7 +46,7 @@ exports.createPost = async (req, res) => {
     }
 };
 
-//Supprimer un Post
+//delete Post
 exports.deletePost = async (req, res) => {
     try {
         const postId = req.params.id;
@@ -77,12 +77,11 @@ exports.toggleLike = async (req, res) => {
         const userId = req.session.user._id;
         const post = await Post.findById(postId);
         
-        //verifier si l'utilisateur a deja fai t un like
         const index = post.likes.indexOf(userId);
         if (index === -1) {
             post.likes.push(userId);
         } else {
-            //deja like => unlike
+            //if already liked, remove like
             post.likes.splice(index, 1);
         }
         await post.save();
@@ -94,7 +93,7 @@ exports.toggleLike = async (req, res) => {
     }
 };
 
-//Ajout d'un comment
+//Add comment
 exports.addComment = async (req, res) => {
     try {
         const postId = req.params.id;

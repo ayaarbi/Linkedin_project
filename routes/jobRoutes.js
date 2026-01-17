@@ -6,10 +6,10 @@ const isCompany = require('../middleware/is-company');
 
 router.use(isAuth); 
 
-//tout le monde peuvent voir les offres
+//everyone can see job listings
 router.get('/', jobController.getAllJobs); 
 
-//reservé au entreprises
+//for company: create, delete, view applicants
 router.get('/create', isCompany, jobController.getCreateJob);
 router.post('/create', isCompany, jobController.postCreateJob);
 router.post('/delete/:id', isCompany, jobController.deleteJob);

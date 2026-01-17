@@ -2,11 +2,11 @@
 
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>💼 Offres de Stages & Emplois</h2>
+        <h2>💼 Internships and jobs' offers</h2>
         
         <% if (currentUser.role === 'company') { %>
             <a href="/jobs/create" class="btn btn-primary shadow-sm">
-                + Publier une offre
+                + Publish a new offer
             </a>
         <% } %>
     </div>
@@ -14,7 +14,7 @@
     <div class="row">
         <% if (jobs.length === 0) { %>
             <div class="col-12 text-center text-muted py-5">
-                <h4>Aucune offre pour le moment.</h4>
+                <h4>No job offers for now.</h4>
             </div>
         <% } %>
 
@@ -45,11 +45,11 @@
                         <div class="d-flex justify-content-between mt-3">
                             
                             <a href="/profile/<%= job.company._id %>" class="btn btn-outline-primary btn-sm">
-                                🏢 Voir l'entreprise
+                                🏢 View Company
                             </a>
                             <% if (currentUser.role === 'user' ) { %>
                                 <button onclick="applyToJob('<%= job._id %>', this)" class="btn btn-primary btn-sm">
-                                    🚀 Intéressé
+                                    🚀 Interested
                                 </button>
                             <% } %>
                             
@@ -60,7 +60,7 @@
                                     </span>
                                 
                                     <a href="/jobs/<%= job._id %>/applicants" class="btn btn-sm btn-outline-dark">
-                                            👥 Voir
+                                            👥 View
                                     </a>
                                 </div>
                             <% } %>
@@ -80,7 +80,7 @@
 
 <script>
 async function applyToJob(jobId, btnElement) {
-    if(!confirm("Envoyer votre CV à cette entreprise ?")) return;
+    if(!confirm("Send your CV to this company ?")) return;
     
     try {
         const response = await fetch('/jobs/apply/' + jobId, { method: 'POST' });
@@ -89,14 +89,14 @@ async function applyToJob(jobId, btnElement) {
         if(data.success) {
             btnElement.classList.remove('btn-primary');
             btnElement.classList.add('btn-success');
-            btnElement.innerText = "✅ Postulé";
+            btnElement.innerText = "✅ Applied";
             btnElement.disabled = true;
         } else {
             alert(data.message);
         }
     } catch (err) {
         console.error(err);
-        alert("Une erreur est survenue");
+        alert("An error occurred");
     }
 }
 </script>

@@ -16,7 +16,7 @@ exports.getSearchResults = async (req, res) => {
             ]
         }).select('firstname lastname companyName photo role bio'); 
         res.render('search/search-results', {
-            pageTitle: `Résultats pour "${query}"`,
+            pageTitle: `Results for "${query}"`,
             users: users,
             query: query,
             path: '/search'

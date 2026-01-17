@@ -2,7 +2,7 @@ const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const { validationResult } = require('express-validator');
 
-//Affichage de la page d'inscription
+//Inscription page
 exports.getRegister = (req, res) => {
     res.render('auth/register', { 
         pageTitle: 'Inscription', 
@@ -11,17 +11,16 @@ exports.getRegister = (req, res) => {
     });
 };
 
-//Traiter l'inscription
+//Inscription logic
 exports.register = async (req, res) => { 
-    //On vérifie les erreurs AVANT de lancer la logique ---
     const errors = validationResult(req);
     
     if (!errors.isEmpty()) {
-        // Si validation échoue (ex: mot de passe trop court), on réaffiche le form
+        //if there are validation errors
         return res.render('auth/register', {
             pageTitle: 'Inscription',
-            errors: errors.array(), // On envoie la liste des erreurs à la vue
-            oldInput: req.body      // On renvoie ce que l'user a écrit pour ne pas qu'il recommence tout
+            errors: errors.array(), 
+            oldInput: req.body     
         });
     }
 
@@ -32,7 +31,7 @@ exports.register = async (req, res) => {
             return res.render('auth/register', {
                 pageTitle: 'Inscription',
                 errors: [{ msg: 'Cet email est déjà utilisé.' }],
-                oldInput: req.body // J'ai ajouté oldInput ici aussi pour l'UX
+                oldInput: req.body 
             });
         }
 
@@ -42,14 +41,14 @@ exports.register = async (req, res) => {
         if (role === 'company') {
             defaultPhoto = '/images/default-company.png'; // Image Entreprise
         } else {
-            defaultPhoto = '/images/default-user.png';    // Image Candidat
+            defaultPhoto = '/images/default-user.png';    // Image Candidate
         }
 
-        //Construction de l'objet User selon le role
+        //create new user object
         let newUserObj = {
             email,
             password: hashedPassword,
-            role: role || 'user', // Par défaut user
+            role: role || 'user', 
             experiences: [],
             skills: []
         };
@@ -74,11 +73,10 @@ exports.register = async (req, res) => {
     }
 };
 
-//Afficher la page de connexion
+//connexion page
 exports.getLogin = (req, res) => {
-    // On passe un message d'erreur vide par défaut
     let message = req.session.error;
-    req.session.error = null; // On nettoie le message après l'avoir lu
+    req.session.error = null; 
     
     res.render('auth/login', { 
         pageTitle: 'Connexion',
@@ -86,7 +84,7 @@ exports.getLogin = (req, res) => {
     });
 };
 
-//Traiter la connexion
+
 exports.login = async (req, res) => {
     const { email, password } = req.body;
 
@@ -103,7 +101,7 @@ exports.login = async (req, res) => {
         if (doMatch) {
             req.session.user = user;
             req.session.isLoggedIn = true;
-            //sauvegarde avant la redirection
+            //save session then redirect
             return req.session.save(err => {
                 if (err) console.log(err);
                 res.redirect('/posts');

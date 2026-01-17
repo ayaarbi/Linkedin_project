@@ -4,19 +4,19 @@
     
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h2 class="fw-bold mb-1">Candidats pour l'offre</h2>
+            <h2 class="fw-bold mb-1">Candidates for the offer</h2>
             <h4 class="text-primary"><%= job.title %></h4>
         </div>
         <a href="/jobs" class="btn btn-outline-secondary">
-            ⬅️ Retour aux offres
+            ⬅️ Back to offers
         </a>
     </div>
 
     <% if (!job.applicants || job.applicants.length === 0) { %>
         <div class="alert alert-info text-center py-5 shadow-sm">
             <div class="display-1 mb-3">📭</div>
-            <h4>Aucun candidat pour le moment</h4>
-            <p>Dès que quelqu'un postulera, il apparaîtra ici</p>
+            <h4>No candidates for now</h4>
+            <p>As soon as someone applies, they will appear here</p>
         </div>
     <% } else { %>
 
@@ -49,11 +49,11 @@
                                     <div class="d-flex gap-2">
                                         
                                         <a href="/profile/<%= app.user._id %>" class="btn btn-sm btn-outline-primary flex-grow-1">
-                                            👀 Voir Profil
+                                            👀 View Profile
                                         </a>
 
                                         <a href="/profile/pdf/<%= app.user._id %>" class="btn btn-sm btn-danger flex-grow-1">
-                                            📄 Télécharger CV
+                                            📄 Download CV
                                         </a>
 
                                     </div>

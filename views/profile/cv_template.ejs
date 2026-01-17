@@ -36,7 +36,7 @@
 
     <% if(user.skills && user.skills.length > 0) { %>
         <div class="section">
-            <div class="section-title">Compétences Techniques</div>
+            <div class="section-title">Technical skills</div>
             <div class="skills-grid">
                 <% user.skills.forEach(skill => { %>
                     <span class="skill-tag">
@@ -50,7 +50,7 @@
 
     <% if(user.experiences && user.experiences.length > 0) { %>
         <div class="section">
-            <div class="section-title">Expériences Professionnelles</div>
+            <div class="section-title">Professional Experiences</div>
             <% user.experiences.forEach(exp => { %>
                 <div class="exp-item">
                     <div class="exp-role"><%= exp.role %></div>

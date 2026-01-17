@@ -25,22 +25,22 @@ async function checkWritePermission(me, target) {
     
             if (me.role === 'company') {
                  if (isMutual) canWrite = true;
-                 else reason = "B2B : Abonnement mutuel requis";
+                 else reason = "B2B : Mutual follow required";
             } 
             else {
                  canWrite = false;
-                 reason = "L'entreprise doit envoyer le premier message";
+                 reason = "Companies cannot be contacted by candidates without prior interaction.";
             }
         }
 
         else {
             if (me.role === 'company') {
                  if (iFollowHim) canWrite = true;
-                 else reason = "Vous devez suivre le candidat pour initier";
+                 else reason = "You must follow this user to message them.";
             }
             else {
                  if (isMutual) canWrite = true;
-                 else reason = "Abonnement mutuel requis entre candidats";
+                 else reason = "Mutual follow required between candidates";
             }
         }
     } 
@@ -51,16 +51,16 @@ async function checkWritePermission(me, target) {
             canWrite = true;
         } else {
             if (!iFollowHim) {
-                reason = "Vous ne suivez plus cet utilisateur. Suivez-le pour répondre";
+                reason = "You no longer follow this user. Messaging disabled.";
             } else if (!heFollowsMe) {
-                reason = "Cet utilisateur ne vous suit plus . Discussion fermée";
+                reason = "This user no longer follows you. Messaging disabled.";
             }
         }
     }
     return { canWrite, reason };
 }
 
-//Afficher la conversation
+//conversation page
 exports.getChat = async (req, res) => {
     try {
         const myId = req.session.user._id;
@@ -93,12 +93,12 @@ exports.getChat = async (req, res) => {
         });
 
     } catch (err) {
-        console.error("Erreur getChat:", err);
+        console.error("Error getChat:", err);
         res.redirect('/profile/' + req.params.id);
     }
 };
 
-//Envoyer un msg
+//send message
 exports.sendMessage = async (req, res) => {
     try {
         const myId = req.session.user._id;
@@ -110,7 +110,7 @@ exports.sendMessage = async (req, res) => {
         const permission = await checkWritePermission(me, target);
 
         if (!permission.canWrite) {
-            console.log("Tentative de message bloquée :", permission.reason);
+            console.log("Message blocked:", permission.reason);
             return res.redirect(`/social/chat/${targetId}`);
         }
 
@@ -125,7 +125,7 @@ exports.sendMessage = async (req, res) => {
         res.redirect(`/social/chat/${targetId}`);
 
     } catch (err) {
-        console.error("Erreur sendMessage:", err);
+        console.error("Error sendMessage:", err);
         res.redirect(`/social/chat/${req.params.id}`);
     }
 };
@@ -156,13 +156,13 @@ exports.getInbox = async (req, res) => {
         const conversations = Array.from(conversationsMap.values());
         const currentUser = await User.findById(myId);
         res.render('chat/inbox', {
-            pageTitle: 'Mes messages',
+            pageTitle: 'My messages',
             conversations: conversations,
             currentUser: currentUser
         });
 
     } catch (err) {
-        console.error("Erreur Inbox:", err);
+        console.error("Error Inbox:", err);
         res.redirect('/profile');
     }
 };
@@ -199,7 +199,7 @@ exports.toggleFollow = async (req, res) => {
                     recipient: targetId,
                     sender: myId,
                     type: 'follow',
-                    message: `a commencé à vous suivre`, 
+                    message: `started following you`, 
                     read: false
                 });
             }

@@ -3,24 +3,23 @@ const router = express.Router();
 const authController = require('../controllers/authController');
 const { check, body } = require('express-validator');
 
-//GET : Page d'inscription
 router.get('/register', authController.getRegister);
 
-//POST : Traitement de l'inscription AVEC VALIDATION
+//POST : inscription with validation
 router.post('/register', 
     [
       
         check('email')
-            .isEmail().withMessage('Email invalide')
+            .isEmail().withMessage('Invalid email address')
             .normalizeEmail(),
 
         check('password')
-            .isLength({ min: 8 }).withMessage('Le mot de passe doit faire au moins 8 caractères')
-            .matches(/\d/).withMessage('Le mot de passe doit contenir au moins un chiffre'),
+            .isLength({ min: 8 }).withMessage('Password must be at least 8 characters long')
+            .matches(/\d/).withMessage('Password must contain at least one digit'),
 
         body('confirmPassword').custom((value, { req }) => {
             if (value !== req.body.password) {
-                throw new Error('Les mots de passe ne correspondent pas');
+                throw new Error('Passwords do not match');
             }
             return true;
         })

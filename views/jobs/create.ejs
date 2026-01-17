@@ -4,17 +4,17 @@
     <div class="col-md-8 mx-auto">
         <div class="card shadow border-0">
             <div class="card-body p-4">
-                <h3 class="mb-4">📢 Publier une nouvelle offre</h3>
+                <h3 class="mb-4">📢 Publish a new offer</h3>
                 
                 <form action="/jobs/create" method="POST">
                     <div class="mb-3">
-                        <label class="form-label">Titre du poste</label>
-                        <input type="text" name="title" class="form-control" placeholder="ex: Développeur Fullstack JS" required>
+                        <label class="form-label">Job Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="ex: Fullstack Developer JS" required>
                     </div>
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Type de contrat</label>
+                            <label class="form-label">Contract Type</label>
                             <select name="type" class="form-select">
                                 <option value="Stage">Stage</option>
                                 <option value="Alternance">Alternance</option>
@@ -23,18 +23,18 @@
                             </select>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Lieu</label>
+                            <label class="form-label">Location</label>
                             <input type="text" name="location" class="form-control" placeholder="ex: Paris / Télétravail" required>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Description du poste</label>
+                        <label class="form-label">Job Description</label>
                         <textarea name="description" class="form-control" rows="6" required></textarea>
                     </div>
 
-                    <button type="submit" class="btn btn-primary">Publier l'offre</button>
-                    <a href="/jobs" class="btn btn-secondary">Annuler</a>
+                    <button type="submit" class="btn btn-primary">Publish the offer</button>
+                    <a href="/jobs" class="btn btn-secondary">Cancel</a>
                 </form>
             </div>
         </div>

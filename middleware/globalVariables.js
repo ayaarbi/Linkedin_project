@@ -16,7 +16,7 @@ module.exports = async (req, res, next) => {
             read: false
         });
 
-        //compter les msgs non lus reçus
+        //counting unread messages
         const msgCount = await Message.countDocuments({
             recipient: userId,
             read: false
@@ -26,7 +26,7 @@ module.exports = async (req, res, next) => {
         res.locals.unreadMsgs = msgCount;
         
     } catch (err) {
-        console.error("Erreur middleware global:", err);
+        console.error("Middleware global middleware error:", err);
         res.locals.unreadNotifs = 0;
         res.locals.unreadMsgs = 0;
     }

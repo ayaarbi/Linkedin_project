@@ -17,11 +17,11 @@
             <% const iFollowHim = currentUser.following.some(id => id.toString() === otherUser._id.toString()); %>
             <% if (!iFollowHim) { %>
                 <form action="/social/follow/<%= otherUser._id %>" method="POST" class="m-0">
-                    <button class="btn btn-sm btn-outline-primary">S'abonner</button>
+                    <button class="btn btn-sm btn-outline-primary">Follow</button>
                 </form>
             <% } else { %>
                  <form action="/social/follow/<%= otherUser._id %>" method="POST" class="m-0">
-                    <button class="btn btn-sm btn-light text-muted border" title="Se désabonner">Abonné ✔</button>
+                    <button class="btn btn-sm btn-light text-muted border" title="Se désabonner">Subscribed ✔</button>
                 </form>
             <% } %>
         </div>
@@ -32,7 +32,7 @@
                 <div class="text-center text-muted mt-5">
                     <div class="fs-1 mb-2">👋</div>
                     <% if (canWrite) { %>
-                        <p>C'est le début de votre échange.</p>
+                        <p>This is the beginning of your exchange.</p>
                     <% } else { %>
                         <p class="text-danger"><%= reason %></p>
                     <% } %>
@@ -59,7 +59,7 @@
             
             <% if (canWrite) { %>
                 <form action="/social/chat/<%= otherUser._id %>" method="POST" class="d-flex gap-2">
-                    <input type="text" name="content" class="form-control rounded-pill bg-light border-0 px-3" placeholder="Écrivez votre message..." required autocomplete="off">
+                    <input type="text" name="content" class="form-control rounded-pill bg-light border-0 px-3" placeholder="Write your message..." required autocomplete="off">
                     <button type="submit" class="btn btn-primary rounded-circle" style="width: 40px; height: 40px; padding: 0;">➤</button>
                 </form>
             <% } else { %>

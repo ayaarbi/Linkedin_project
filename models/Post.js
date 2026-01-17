@@ -1,13 +1,13 @@
 const mongoose = require('mongoose');
 
 const postSchema = new mongoose.Schema({
-    content: { //content obligatoire
+    content: { 
         type: String,
         required: true,
         trim: true
     },
     image: {
-        type: String, //image optionnel
+        type: String, //optional
         default: ''
     },
     author: {

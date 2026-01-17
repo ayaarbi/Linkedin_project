@@ -7,7 +7,7 @@ const path = require('path');
 const ejs = require('ejs');
 const pdf = require('html-pdf-node');
 
-//voir le profil
+//see my profile
 exports.getMyProfile = async (req, res) => {
     try {
         const userId = req.session.user._id;
@@ -16,7 +16,7 @@ exports.getMyProfile = async (req, res) => {
 
         res.render('profile/show', { 
             profileUser: user,
-            currentUser: user, // Important pour la cohérence
+            currentUser: user, 
             posts: posts,
             isOwner: true,
             pageTitle: 'Mon Profil'
@@ -28,7 +28,7 @@ exports.getMyProfile = async (req, res) => {
 };
 
 
-//voir profil d'un autre
+//see user profile by id
 exports.getUserProfile = async (req, res) => {
     try {
         const userId = req.params.id; 
@@ -93,7 +93,7 @@ exports.getUserProfile = async (req, res) => {
     }
 };
 
-//Afficher le formulaire d'edit
+//edit profile page
 exports.getEditProfile = async (req, res) => {
     try {
         const user = await User.findById(req.session.user._id);
@@ -163,7 +163,7 @@ exports.updateProfile = async (req, res) => {
     }
 };
 
-//Supprimer media
+//delete media
 exports.deleteMedia = async (req, res) => {
     try {
         const { type } = req.body; 
@@ -189,7 +189,7 @@ exports.deleteMedia = async (req, res) => {
     }
 };
 
-//generation de PDF
+//PDF generation
 exports.downloadCV = async (req, res) => {
     try {
         const targetUserId = req.params.id || req.session.user._id;
@@ -220,7 +220,7 @@ exports.downloadCV = async (req, res) => {
     }
 };
 
-//Affichage des notis
+//noytifications page
 exports.getNotifications = async (req, res) => {
     try {
         const userId = req.session.user._id;

@@ -4,15 +4,15 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             
-            <h3 class="fw-bold mb-4">💬 Vos conversations</h3>
+            <h3 class="fw-bold mb-4">💬 Your conversations</h3>
 
             <div class="list-group shadow-sm">
                 
                 <% if (!conversations || conversations.length === 0) { %>
                     <div class="text-center py-5 bg-white rounded border">
                         <div class="display-1 mb-3">📭</div>
-                        <p class="text-muted">Vous n'avez aucune conversation pour le moment.</p>
-                        <a href="/search" class="btn btn-primary mt-2">Trouver des relations</a>
+                        <p class="text-muted">You have no conversation for now.</p>
+                        <a href="/search" class="btn btn-primary mt-2">Find relations</a>
                     </div>
                 <% } else { %>
 
@@ -33,7 +33,7 @@
                                 
                                 <% if(isUnread) { %>
                                     <span class="position-absolute top-0 start-100 translate-middle p-1 bg-primary border border-light rounded-circle">
-                                        <span class="visually-hidden">Nouveaux messages</span>
+                                        <span class="visually-hidden">New messages</span>
                                     </span>
                                 <% } %>
                             </div>
