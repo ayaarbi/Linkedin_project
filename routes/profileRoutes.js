@@ -21,7 +21,7 @@ router.post('/edit',
 //Route sans ID pour download mon propre CV
 router.get('/pdf', isAuth, profileController.downloadCV);
 
-//Route avec ID pour donwload  le CV d'un candidat
+//Route avec ID pour donwload le CV d'un candidat
 router.get('/pdf/:id', isAuth, profileController.downloadCV);
 
 router.post('/delete-media', profileController.deleteMedia);

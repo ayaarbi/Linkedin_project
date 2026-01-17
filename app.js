@@ -18,8 +18,8 @@ const app = express();
 
 // 1. Connexion à la Base de Données
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('✅ Connecté à MongoDB'))
-  .catch(err => console.error('❌ Erreur MongoDB:', err));
+  .then(() => console.log('Connecté à MongoDB'))
+  .catch(err => console.error('Erreur MongoDB:', err));
 
 // 2. Configuration EJS
 app.set('views', path.join(__dirname, 'views')); 
@@ -66,5 +66,5 @@ app.get('/', (req, res) => {
 // Démarrage serveur
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-    console.log(`🚀 Serveur lancé sur http://localhost:${PORT}`);
+    console.log(`Serveur lancé sur http://localhost:${PORT}`);
 });

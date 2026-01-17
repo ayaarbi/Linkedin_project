@@ -1,4 +1,4 @@
-const Notification = require('../models/Notification'); // Adapte le chemin si besoin
+const Notification = require('../models/Notification'); 
 const Message = require('../models/Message');
 
 module.exports = async (req, res, next) => {
@@ -22,7 +22,6 @@ module.exports = async (req, res, next) => {
             read: false
         });
 
-        //"res.locals" => rend ces variables disponibles dans toutes les vues EJS 
         res.locals.unreadNotifs = notifCount;
         res.locals.unreadMsgs = msgCount;
         

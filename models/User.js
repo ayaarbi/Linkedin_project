@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
-//Sous-schema pour les compétences 
+//les compétences 
 const skillSchema = new mongoose.Schema({
     title: String,
     technology: String,
@@ -9,7 +9,7 @@ const skillSchema = new mongoose.Schema({
     level: { type: String, enum: ['Débutant', 'Intermédiaire', 'Expert'] }
 });
 
-//Sous-schema pour les expériences
+//les expériences
 const experienceSchema = new mongoose.Schema({
     role: String,
     company: String,

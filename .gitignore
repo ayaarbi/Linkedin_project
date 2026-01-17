@@ -1,7 +1,6 @@
-# Dépendances (trop lourd, on les réinstalle avec npm install)
 node_modules/
 
-# Variables d'environnement (TRÈS IMPORTANT : contient vos mots de passe !)
+# Variables d'environnement
 .env
 
 # Logs et debug
@@ -11,14 +10,14 @@ yarn-error.log*
 logs/
 *.log
 
-# Fichiers système (Mac et Windows)
+# Fichiers système
 .DS_Store
 Thumbs.db
 
-# Éditeurs de code (VS Code, etc.)
+# Éditeurs de code
 .vscode/
 .idea/
 
-# Fichiers uploadés par les utilisateurs (on ne veut pas mettre vos photos de test sur GitHub)
+# Fichiers uploadés par les utilisateurs
 public/uploads/*
 !public/uploads/.gitkeep
